@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Privacidad" description="Cómo tratan tus datos las apps Campesino: sin cuentas de Campesino, con tus archivos en tu dispositivo o en tu propia nube.">
+  <section class="section">
+    <div class="container narrow prose">
+      <span class="eyebrow">Privacidad</span>
+      <h1>Lo tuyo es tuyo.</h1>
+      <p class="lead">
+        Es el primer principio de nuestro <a href={url('/manifiesto/')}>manifiesto</a>. Esta página resume cómo lo cumplimos. Cada app puede tener además su propia política, que se enlaza desde su página.
+      </p>
+
+      <h2>Lo que vale para todas las apps</h2>
+      <ul>
+        <li><strong>No hay cuentas de Campesino.</strong> Ninguna app te pide registrarte con nosotros.</li>
+        <li><strong>Tus archivos quedan con vos.</strong> Las apps guardan lo que creás en tu dispositivo, en carpetas que ves, o en la nube que vos elegís (Google o Microsoft), con tu propia cuenta.</li>
+        <li><strong>Pedimos solo los permisos que hacen falta</strong> para la función que estás usando, y te explicamos para qué.</li>
+      </ul>
+
+      <h2>Servicios de terceros</h2>
+      <p>
+        Algunas funciones dependen de servicios externos, que tienen sus propias políticas: por ejemplo, subir un video a YouTube, guardar música en OneDrive, consultar resultados de fútbol o medir la velocidad contra servidores de prueba. La app se conecta a ese servicio solo cuando usás esa función.
+      </p>
+
+      <h2>CountUp</h2>
+      <p>
+        CountUp es gratis con anuncios, que se quitan con una compra única. Los anuncios los sirve Google, que puede usar datos del dispositivo según su propia política. CountUp tiene su política detallada, disponible desde su ficha en Google Play.
+      </p>
+
+      <h2>Este sitio</h2>
+      <p>
+        Este sitio no usa cookies ni herramientas de seguimiento. Las descargas se sirven desde GitHub, que registra datos técnicos de cada descarga según su propia política.
+      </p>
+
+      <p class="muted small">Última actualización: diciembre de 2026.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 48rem;
+  }
+
+  .prose ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .prose a {
+    color: var(--straw);
+  }
+
+  .small {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+  }
+</style>

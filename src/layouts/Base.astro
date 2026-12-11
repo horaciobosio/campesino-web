@@ -1,0 +1,410 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { url, absoluteUrl } from '../lib/url';
+import { FEED_URL, CATALOG_URL, getCatalog } from '../lib/catalog';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: object[];
+}
+
+const { title, description, image = '/og/home.png', jsonLd = [] } = Astro.props;
+const fullTitle = title.includes('Campesino') ? title : `${title} · Campesino`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = absoluteUrl(image, Astro.site);
+const path = Astro.url.pathname;
+const { apps } = await getCatalog();
+const anyDownload = apps.some((app) => app.latest);
+
+const nav = [
+  { href: '/apps/', label: 'Apps' },
+  { href: '/novedades/', label: 'Novedades' },
+  { href: '/impacto/', label: 'Impacto' },
+  { href: '/manifiesto/', label: 'Manifiesto' },
+  { href: '/instalar/', label: 'Cómo instalar' },
+];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Campesino',
+  url: absoluteUrl('/', Astro.site),
+  logo: absoluteUrl('/favicon.svg', Astro.site),
+  slogan: 'Herramientas que trabajan como vos.',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title="Campesino: novedades" href={FEED_URL} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="preconnect" href="https://horaciobosio.github.io" />
+    <meta name="theme-color" content="#0d0a06" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Campesino" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify([organization, ...jsonLd])} />
+  </head>
+  <body data-catalog={CATALOG_URL}>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={url('/')} aria-label="Campesino, inicio">
+          <Logo size={34} />
+          <span>Campesino</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(item.href)} aria-current={path.startsWith(url(item.href)) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="btn btn-primary nav-cta" href={url('/apps/')}>{anyDownload ? 'Descargar gratis' : 'Ver las apps'}</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menú</span>
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={url('/')}>
+            <Logo size={30} />
+            <span>Campesino</span>
+          </a>
+          <p class="muted">Herramientas que trabajan como vos. Apps simples, sin cuentas, que respetan lo que es tuyo.</p>
+          <a class="chip" href={FEED_URL}>
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3a16 16 0 0 1 16 16h-3A13 13 0 0 0 5 6V3Zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7V9Zm2 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" /></svg>
+            Seguí las novedades por RSS
+          </a>
+        </div>
+        <div>
+          <h2 class="footer-title">Apps</h2>
+          <ul>
+            <li><a href={url('/apps/edition/')}>Campesino Edition</a></li>
+            <li><a href={url('/apps/pdf/')}>Campesino PDF</a></li>
+            <li><a href={url('/apps/countup/')}>CountUp</a></li>
+            <li><a href={url('/apps/sports/')}>Campesino Sports</a></li>
+            <li><a href={url('/apps/speed/')}>Campesino Speed</a></li>
+            <li><a href={url('/apps/')}>Ver todas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Campesino</h2>
+          <ul>
+            <li><a href={url('/manifiesto/')}>Manifiesto</a></li>
+            <li><a href={url('/impacto/')}>Impacto</a></li>
+            <li><a href={url('/novedades/')}>Novedades</a></li>
+            <li><a href={url('/privacidad/')}>Privacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Ayuda</h2>
+          <ul>
+            <li><a href={url('/instalar/')}>Cómo instalar un APK</a></li>
+            <li><a href={url('/instalar/#seguridad')}>Verificar una descarga</a></li>
+            <li><a href="https://github.com/horaciobosio/campesino-releases/releases">Todas las versiones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {new Date().getFullYear()} Campesino.</span>
+        <span>Hecho a la vista: cada versión se publica con sus notas.</span>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+        document.body.classList.toggle('menu-open', !open);
+      });
+
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 12);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    </script>
+    <script>
+      import { refreshLiveVersions } from '../lib/live';
+      refreshLiveVersions();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header:global(.scrolled) {
+    background: rgba(13, 10, 6, 0.78);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-color: var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.97rem;
+    transition: color 0.2s ease;
+  }
+
+  .site-nav ul a:hover,
+  .site-nav ul a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .nav-cta {
+    min-height: 2.75rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: auto;
+    background: currentColor;
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+
+  .bars::before,
+  .bars::after {
+    content: '';
+    position: absolute;
+  }
+
+  .bars::before {
+    top: -6px;
+  }
+
+  .bars::after {
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bars {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded='true'] .bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 920px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .site-nav {
+      position: fixed;
+      inset: 76px 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding: 2rem 1.25rem;
+      background: var(--bg);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.3s ease, visibility 0.3s;
+    }
+
+    .site-nav:global(.open) {
+      transform: none;
+      visibility: visible;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .site-nav ul a {
+      display: block;
+      padding: 1rem 0;
+      font-size: 1.35rem;
+      font-family: var(--serif);
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+    }
+
+    :global(body.menu-open) {
+      overflow: hidden;
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-top: 4rem;
+    background: var(--bg-2);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-brand p {
+    max-width: 22rem;
+    margin-top: 1rem;
+  }
+
+  .footer-title {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 1rem;
+  }
+
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .site-footer ul a,
+  .footer-brand .chip {
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .site-footer ul a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import type { Platform } from '../lib/catalog';
+
+interface Props {
+  platform: Platform;
+  size?: number;
+}
+const { platform, size = 18 } = Astro.props;
+
+const paths: Record<Platform, string> = {
+  phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v14h8V4H8Zm4 15.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z',
+  tv: 'M3 5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6v2h3v2H6v-2h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v9h16V7H4Z',
+  auto: 'M6.5 6h11l2.2 5.1A2 2 0 0 1 21 13v4a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H8v1.5a1.5 1.5 0 0 1-3 0V18H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 1.3-1.9L6.5 6Zm1.3 2-1.3 3h11l-1.3-3H7.8ZM6.5 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z',
+};
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paths[platform]}></path></svg>

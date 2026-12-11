@@ -1,0 +1,778 @@
+---
+import QRCode from 'qrcode';
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import PlatformIcon from '../components/PlatformIcon.astro';
+import ReleaseList from '../components/ReleaseList.astro';
+import { getCatalog, type Platform } from '../lib/catalog';
+import { impactProjects } from '../data/apps';
+import { brand } from '../data/brand';
+import { url, absoluteUrl } from '../lib/url';
+
+const { apps } = await getCatalog();
+const featured = apps.filter((app) => app.copy.featured);
+const orbit = apps.filter((app) => !app.copy.advanced);
+const platformCount = (platform: Platform) => apps.filter((app) => app.platforms.includes(platform)).length;
+const qr = await QRCode.toString(absoluteUrl('/apps/', Astro.site), {
+  type: 'svg',
+  margin: 1,
+  color: { dark: '#0d0a06', light: '#f6efe2' },
+});
+
+const principles = [
+  { title: 'Tus datos son tuyos', text: 'Tu música va a tu OneDrive, tus PDF no salen del teléfono, tus videos quedan en tu galería. No vendemos lo que hacés.', icon: 'M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 13.6-3.3-3.3 1.4-1.4 1.9 1.9 4.9-4.9 1.4 1.4-6.3 6.3Z' },
+  { title: 'Sin vueltas', text: 'Se instala, se abre y se usa. Sin registro obligatorio, sin tutoriales de diez pantallas.', icon: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z' },
+  { title: 'Una cosa, bien hecha', text: 'Cada app resuelve un problema. Nada de apps que hacen de todo y nada bien.', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z' },
+  { title: 'Hecho a la vista', text: 'Cada versión se publica con sus notas, en español y en lenguaje simple.', icon: 'M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z' },
+];
+
+const faqs = [
+  { q: '¿Las apps son gratis?', a: 'Sí. Todas se descargan gratis. CountUp muestra anuncios, que se quitan con una compra única.' },
+  { q: '¿Es seguro instalar un APK desde acá?', a: 'Cada APK está firmado siempre con la misma clave y publicamos su huella SHA-256 para que puedas verificarlo. En la guía de instalación te mostramos cómo.' },
+  { q: '¿Cómo me entero de una versión nueva?', a: 'La página de cada app muestra siempre la última versión con sus notas. También podés seguir el feed RSS de novedades.' },
+  { q: '¿Necesito crear una cuenta?', a: 'No. Ninguna app te pide una cuenta de Campesino. Las que usan una nube, usan la tuya (Google o Microsoft).' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Campesino',
+    url: absoluteUrl('/', Astro.site),
+    inLanguage: 'es',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })),
+  },
+];
+---
+
+<Base
+  title="Campesino · Apps Android simples, gratis y que respetan lo tuyo"
+  description="Diez apps Android gratis para el teléfono, la TV y el auto: editor de video, PDF sin internet, contador de días, fútbol en vivo y test de velocidad. Sin cuentas, sin vueltas."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>{apps.length} apps Android · gratis</span>
+        <h1>Herramientas que trabajan <em>como vos.</em></h1>
+        <p class="lead">
+          Apps simples para gente que trabaja con las manos ocupadas. Editá videos, firmá PDF sin subirlos a internet, contá tus días y mirá el fútbol en la TV. Sin cuentas, sin vueltas.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={url('/apps/')}>
+            Ver las apps
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 20 12l-6.8 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3 1.4-1.4Z" /></svg>
+          </a>
+          <a class="btn btn-ghost" href={url('/manifiesto/')}>Leer el manifiesto</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Apps</dt><dd>{apps.length}</dd></div>
+          <div><dt>Pantallas</dt><dd>3</dd></div>
+          <div><dt>Cuentas a crear</dt><dd>0</dd></div>
+          <div><dt>Precio</dt><dd>$0</dd></div>
+        </dl>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-core">
+          <img src={url('/icons/edition.svg')} alt="" width="150" height="150" />
+        </div>
+        {
+          orbit
+            .filter((app) => app.id !== 'edition')
+            .map((app, index, list) => (
+              <div class="orbit-item" style={`--i:${index};--n:${list.length};--accent:${brand[app.id].accent}`}>
+                <img src={url(`/icons/${app.id}.svg`)} alt="" width="76" height="76" />
+              </div>
+            ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ticker" aria-label="Lo que hacen las apps">
+    <div class="ticker-track">
+      {
+        [0, 1].map((copy) => (
+          <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+            {apps.map((app) => (
+              <li style={`--accent:${brand[app.id].accent}`}>
+                <img src={url(`/icons/${app.id}.svg`)} alt="" width="28" height="28" loading="lazy" />
+                {app.tagline}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="destacadas">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Las más elegidas</span>
+        <h2>Una app para cada tarea.<br />Ninguna de más.</h2>
+        <p class="lead">Cada una resuelve un problema que se entiende en una frase. Elegí la tuya y empezá en un minuto.</p>
+      </div>
+      <div class="grid featured">
+        {featured.map((app, index) => <AppCard app={app} large={index === 0} />)}
+      </div>
+      <p class="see-all reveal"><a class="btn btn-ghost" href={url('/apps/')}>Ver las {apps.length} apps</a></p>
+    </div>
+  </section>
+
+  <section class="section principles-section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Por qué Campesino</span>
+        <h2>El campesino no le pide permiso a nadie para trabajar su tierra.</h2>
+        <p class="lead">Así pensamos el software: herramientas que hacen su trabajo y te dejan hacer el tuyo.</p>
+      </div>
+      <div class="grid principles">
+        {
+          principles.map((item) => (
+            <div class="card principle reveal">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={item.icon} /></svg>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container screens">
+      <div class="reveal">
+        <span class="eyebrow">En todas tus pantallas</span>
+        <h2>Del bolsillo al living, y al auto.</h2>
+        <p class="lead">Muchas apps Campesino tienen un diseño propio para Android TV, pensado para el control remoto, y algunas te acompañan en Android Auto.</p>
+      </div>
+      <div class="screen-list">
+        {
+          (
+            [
+              ['phone', 'Teléfono y tablet', 'Todas las apps.'],
+              ['tv', 'Android TV', 'Fútbol en vivo, test de velocidad, tus días y tus archivos en la pantalla grande.'],
+              ['auto', 'Android Auto', 'Tu música y tus videos, en la ruta.'],
+            ] as const
+          ).map(([platform, name, text]) => (
+            <a class="card screen reveal" href={url(`/apps/?plataforma=${platform}`)}>
+              <span class="screen-icon"><PlatformIcon platform={platform} size={30} /></span>
+              <span>
+                <strong>{name}</strong>
+                <span class="muted">{text}</span>
+              </span>
+              <span class="count">{platformCount(platform)} apps</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section spotlight" style={`--accent:${brand.pdf.accent};--mid:${brand.pdf.mid}`}>
+    <div class="container spotlight-grid">
+      <div class="reveal">
+        <img src={url('/icons/pdf.svg')} alt="" width="84" height="84" class="spot-icon" loading="lazy" />
+        <span class="eyebrow">Campesino PDF</span>
+        <h2>¿Subirías tu DNI a una web desconocida?</h2>
+        <p class="lead">Eso hacés cada vez que unís o firmás un PDF en una web gratis. Campesino PDF hace lo mismo sin que el archivo salga de tu teléfono.</p>
+        <a class="btn btn-primary" href={url('/apps/pdf/')}>Conocer Campesino PDF</a>
+      </div>
+      <div class="compare card reveal" role="table" aria-label="Webs de PDF comparadas con Campesino PDF">
+        <div class="row head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Webs de PDF</span>
+          <span role="columnheader">Campesino PDF</span>
+        </div>
+        {
+          [
+            ['Tus archivos se suben a un servidor', 'Sí', 'Nunca'],
+            ['Funciona sin internet', 'No', 'Sí'],
+            ['Límite de archivos por día', 'Muchas veces', 'No'],
+            ['Escáner y OCR', 'Suele ser pago', 'Incluido'],
+            ['Precio', 'Gratis con límites', 'Gratis'],
+          ].map(([label, them, us]) => (
+            <div class="row" role="row">
+              <span role="rowheader">{label}</span>
+              <span role="cell" class="them">{them}</span>
+              <span role="cell" class="us">{us}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Novedades</span>
+        <h2>Siempre en la última versión.</h2>
+        <p class="lead">Cada versión nueva aparece acá apenas se publica, con sus notas en lenguaje simple.</p>
+      </div>
+      <ReleaseList apps={apps} limit={4} />
+    </div>
+  </section>
+
+  <section class="section impact-teaser">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Impacto</span>
+        <h2>Tecnología con propósito.</h2>
+        <p class="lead">Parte de lo que construimos sostiene causas: el legado de un artista, las donaciones que llegan a quien las necesita, un techo propio.</p>
+      </div>
+      <div class="grid impact-grid">
+        {
+          impactProjects.map((project) => (
+            <a class="card impact reveal" href={url(`/impacto/#${project.id}`)} style={`--accent:${project.color}`}>
+              <h3>{project.name}</h3>
+              <p class="muted">{project.tagline}</p>
+              <span class="more">{project.url ? 'Visitar' : 'Próximamente'} →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="container faq-grid">
+      <div class="reveal">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Lo que todos preguntan.</h2>
+        <p class="lead">¿Te queda una duda? La guía de instalación te lleva paso a paso.</p>
+        <a class="btn btn-ghost" href={url('/instalar/')}>Cómo instalar una app</a>
+      </div>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <details class="card faq reveal">
+              <summary>{faq.q}</summary>
+              <p class="muted">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div>
+          <h2>Probalas hoy. Son gratis.</h2>
+          <p class="lead">Elegí una app e instalala en un minuto. Sin registrarte, sin tarjeta, sin vueltas.</p>
+          <a class="btn btn-primary" href={url('/apps/')}>Elegir mi primera app</a>
+        </div>
+        <figure class="qr">
+          <div class="qr-code" set:html={qr} />
+          <figcaption>Escaneá para abrirlo en tu teléfono</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(4rem, 9vw, 7rem);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 120%;
+    background: radial-gradient(50% 45% at 72% 40%, rgba(233, 185, 73, 0.16), transparent 70%),
+      radial-gradient(40% 40% at 10% 10%, rgba(143, 194, 122, 0.1), transparent 70%);
+    z-index: -1;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--straw);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(143, 194, 122, 0.2);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 2rem 0 2.5rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 2.2rem;
+    margin: 0;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stats dt {
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+
+  .stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .orbit {
+    position: relative;
+    aspect-ratio: 1;
+    width: min(100%, 520px);
+    margin-inline: auto;
+    --radius-orbit: 218px;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed var(--line-strong);
+  }
+
+  .orbit-ring.r2 {
+    inset: 22%;
+    border-style: solid;
+    border-color: var(--line);
+  }
+
+  .orbit-core {
+    position: absolute;
+    inset: 50%;
+    width: 30%;
+    translate: -50% -50%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 30px 50px rgba(240, 153, 123, 0.35));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .orbit-core img {
+    width: 100%;
+    height: auto;
+  }
+
+  .orbit-item {
+    --angle: calc(360deg / var(--n) * var(--i));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15%;
+    translate: -50% -50%;
+    transform: rotate(var(--angle)) translateX(var(--radius-orbit)) rotate(calc(-1 * var(--angle)));
+    animation: spin 60s linear infinite;
+  }
+
+  .orbit-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 22%;
+    filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--accent) 35%, transparent));
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(var(--angle)) translateX(var(--radius-orbit)) rotate(calc(-1 * var(--angle)));
+    }
+    to {
+      transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--radius-orbit)) rotate(calc(-1 * var(--angle) - 360deg));
+    }
+  }
+
+  @keyframes float {
+    50% {
+      translate: -50% calc(-50% - 10px);
+    }
+  }
+
+  .ticker {
+    border-block: 1px solid var(--line);
+    background: var(--bg-2);
+    overflow: hidden;
+    padding-block: 1.1rem;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 50s linear infinite;
+  }
+
+  .ticker ul {
+    display: flex;
+    gap: 3rem;
+    padding: 0 1.5rem;
+    margin: 0;
+    list-style: none;
+  }
+
+  .ticker li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+
+  .ticker img {
+    border-radius: 22%;
+  }
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .featured {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featured > :global(:first-child) {
+    grid-column: span 2;
+  }
+
+  .see-all {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  .principles-section {
+    background: radial-gradient(60% 60% at 50% 0%, rgba(233, 185, 73, 0.07), transparent 70%);
+  }
+
+  .principles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .principle {
+    padding: 1.8rem;
+  }
+
+  .principle svg {
+    color: var(--straw);
+    margin-bottom: 1.2rem;
+  }
+
+  .principle h3 {
+    font-size: 1.3rem;
+  }
+
+  .screens {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .screen-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .screen {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 1.4rem 1.6rem;
+    text-decoration: none;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .screen:hover {
+    border-color: var(--straw);
+    transform: translateX(6px);
+  }
+
+  .screen strong {
+    display: block;
+    font-size: 1.1rem;
+  }
+
+  .screen-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(233, 185, 73, 0.1);
+    color: var(--straw);
+  }
+
+  .count {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--straw);
+    white-space: nowrap;
+  }
+
+  .spotlight {
+    background: radial-gradient(70% 80% at 0% 50%, color-mix(in srgb, var(--mid) 40%, transparent), transparent 70%), var(--bg-2);
+    border-block: 1px solid var(--line);
+  }
+
+  .spotlight .eyebrow {
+    color: var(--accent);
+  }
+
+  .spotlight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .spot-icon {
+    border-radius: 22%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  .spotlight .lead {
+    margin-bottom: 2rem;
+  }
+
+  .compare {
+    padding: 0.6rem;
+  }
+
+  .compare .row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+
+  .compare .row:last-child {
+    border-bottom: 0;
+  }
+
+  .compare .head {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .them {
+    color: var(--faint);
+  }
+
+  .us {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .impact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .impact {
+    padding: 2rem;
+    text-decoration: none;
+    border-top: 3px solid var(--accent);
+    transition: transform 0.3s ease;
+  }
+
+  .impact:hover {
+    transform: translateY(-5px);
+  }
+
+  .impact .more {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .faq {
+    padding: 0;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    padding: 1.3rem 1.5rem;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: '+';
+    color: var(--straw);
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  .faq[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq p {
+    padding: 0 1.5rem 1.3rem;
+    margin: 0;
+  }
+
+  .cta-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border-radius: 32px;
+    background: radial-gradient(80% 120% at 100% 0%, rgba(233, 185, 73, 0.25), transparent 60%),
+      linear-gradient(135deg, #2a1f0e, #15100a);
+    border: 1px solid rgba(233, 185, 73, 0.25);
+  }
+
+  .cta-card .lead {
+    margin-bottom: 2rem;
+  }
+
+  .qr {
+    margin: 0;
+    text-align: center;
+  }
+
+  .qr-code {
+    width: 170px;
+    padding: 10px;
+    border-radius: 18px;
+    background: #f6efe2;
+  }
+
+  .qr figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    max-width: 170px;
+  }
+
+  @media (max-width: 1020px) {
+    .principles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .screens,
+    .spotlight-grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .orbit {
+      width: min(100%, 380px);
+      --radius-orbit: 160px;
+    }
+
+    .impact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-card {
+      grid-template-columns: 1fr;
+    }
+
+    .qr {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .principles,
+    .featured {
+      grid-template-columns: 1fr;
+    }
+
+    .featured > :global(:first-child) {
+      grid-column: auto;
+    }
+
+    .stats {
+      grid-template-columns: repeat(2, auto);
+      gap: 1.2rem 2.5rem;
+    }
+
+    .orbit {
+      width: 280px;
+      --radius-orbit: 118px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-item,
+    .orbit-core,
+    .ticker-track {
+      animation: none;
+    }
+  }
+</style>

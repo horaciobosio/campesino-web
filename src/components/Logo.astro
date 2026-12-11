@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="hat-crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8DC8E" />
+      <stop offset="1" stop-color="#D69A2D" />
+    </linearGradient>
+    <linearGradient id="hat-brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3CF72" />
+      <stop offset="1" stop-color="#B9801F" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="41" rx="29" ry="9.5" fill="url(#hat-brim)" />
+  <path d="M15 39c0-12 7.6-21 17-21s17 9 17 21c-4.6 3.2-10.4 4.6-17 4.6S19.6 42.2 15 39Z" fill="url(#hat-crown)" />
+  <path d="M15.6 34.6c4.8 2.6 10.2 3.8 16.4 3.8s11.6-1.2 16.4-3.8l.5 4.6c-4.8 2.9-10.3 4.3-16.9 4.3s-12.1-1.4-16.9-4.3Z" fill="#6B3F17" />
+  <path d="M24 24c2.2-2.6 4.9-3.9 8-3.9" stroke="#FFF3CF" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7" />
+</svg>

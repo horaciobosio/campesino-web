@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const phoneSteps = [
+  ['Elegí la app', 'Entrá a la página de la app desde tu teléfono y tocá «Descargar».'],
+  ['Abrí el archivo', 'Cuando termine la descarga, tocá la notificación o buscá el archivo en «Descargas».'],
+  ['Permití la instalación', 'La primera vez, Android te pide permiso para instalar apps desde tu navegador. Activalo para esa app y volvé atrás.'],
+  ['Tocá «Instalar»', 'Listo. La app aparece junto a las demás.'],
+];
+
+const tvSteps = [
+  ['Instalá «Downloader» en la TV', 'Es gratis en Google Play de tu Android TV o Google TV y sirve para bajar archivos escribiendo una dirección.'],
+  ['Escribí la dirección', 'Abrí Downloader y escribí la dirección de la página de la app. Desde ahí, elegí «Descargar».'],
+  ['Permití la instalación', 'Android TV te pide permiso para que Downloader instale apps. Activalo una sola vez.'],
+  ['Instalá y abrí', 'La app aparece en tu lista de apps, con su banner propio.'],
+];
+
+const faqs = [
+  ['¿Por qué Android me muestra una advertencia?', 'Android avisa siempre que instalás algo fuera de Google Play. Es una advertencia general, no significa que la app tenga un problema. Si descargaste desde este sitio, es el archivo original.'],
+  ['¿Cómo me entero de una versión nueva?', 'Entrá a la página de la app: siempre muestra la última versión. La instalás encima de la anterior y conservás tus datos.'],
+  ['Me dice «App no instalada»', 'Pasa si tenés una versión con otra firma, por ejemplo una de prueba. Desinstalá la anterior y volvé a instalar.'],
+  ['¿Puedo desinstalarla?', 'Sí, como cualquier app: mantené presionado el ícono y elegí «Desinstalar».'],
+];
+---
+
+<Base title="Cómo instalar" description="Cómo instalar un APK en tu teléfono Android o tu Android TV, paso a paso, y cómo verificar que el archivo es el original.">
+  <section class="section head">
+    <div class="container">
+      <span class="eyebrow">Guía de instalación</span>
+      <h1>Instalar una app Campesino lleva un minuto.</h1>
+      <p class="lead">
+        Las apps se descargan como archivo APK, el formato de instalación de Android. Te mostramos cómo hacerlo en el teléfono y en la TV, y cómo comprobar que el archivo es el original.
+      </p>
+      <nav class="jump" aria-label="En esta página">
+        <a class="chip" href="#telefono">En el teléfono</a>
+        <a class="chip" href="#tv">En Android TV</a>
+        <a class="chip" href="#seguridad">Verificar la descarga</a>
+        <a class="chip" href="#dudas">Dudas</a>
+      </nav>
+    </div>
+  </section>
+
+  {
+    (
+      [
+        ['telefono', 'En el teléfono o la tablet', phoneSteps],
+        ['tv', 'En Android TV o Google TV', tvSteps],
+      ] as const
+    ).map(([id, title, steps]) => (
+      <section class="section steps-section" id={id}>
+        <div class="container">
+          <h2 class="reveal">{title}</h2>
+          <ol class="steps">
+            {steps.map(([name, text], index) => (
+              <li class="card reveal">
+                <span class="n">{index + 1}</span>
+                <h3>{name}</h3>
+                <p class="muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section security" id="seguridad">
+    <div class="container two">
+      <div class="reveal">
+        <span class="eyebrow">Seguridad</span>
+        <h2>Cómo saber que el archivo es el original.</h2>
+        <p class="lead">
+          Todas las apps Campesino se firman siempre con la misma clave. Por eso una versión nueva se instala encima de la anterior, y un archivo alterado no.
+        </p>
+      </div>
+      <div class="card check reveal">
+        <h3>Para los más cuidadosos</h3>
+        <p class="muted">
+          En la página de cada app publicamos la huella SHA-256 del APK. Calculá la del archivo que bajaste y compará: si coinciden, es exactamente el que publicamos.
+        </p>
+        <pre><code>certutil -hashfile Campesino.apk SHA256   # Windows
+shasum -a 256 Campesino.apk              # macOS y Linux</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dudas">
+    <div class="container narrow">
+      <h2 class="reveal">Dudas frecuentes</h2>
+      <div class="faq-list">
+        {
+          faqs.map(([q, a]) => (
+            <details class="card faq reveal">
+              <summary>{q}</summary>
+              <p class="muted">{a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="back"><a class="btn btn-primary" href={url('/apps/')}>Elegir una app</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-bottom: 1rem;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .jump a {
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    color: var(--straw);
+    border-color: var(--straw);
+  }
+
+  .steps-section {
+    padding-block: 3rem;
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+  }
+
+  .steps li {
+    padding: 1.8rem;
+  }
+
+  .n {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgba(233, 185, 73, 0.15);
+    color: var(--straw);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+
+  .steps h3 {
+    font-size: 1.2rem;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .security {
+    background: var(--bg-2);
+    border-block: 1px solid var(--line);
+    margin-top: 3rem;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .check {
+    padding: 2rem;
+  }
+
+  pre {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background: #0a0805;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-size: 0.85rem;
+    color: var(--straw-2);
+  }
+
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    padding: 1.3rem 1.5rem;
+    font-weight: 600;
+  }
+
+  .faq p {
+    padding: 0 1.5rem 1.3rem;
+    margin: 0;
+  }
+
+  .back {
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .steps,
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

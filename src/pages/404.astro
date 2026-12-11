@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Página no encontrada" description="Esta página no existe. Volvé al inicio o mirá todas las apps Campesino.">
+  <section class="section">
+    <div class="container center">
+      <div class="hat"><Logo size={96} /></div>
+      <h1>Este surco no lleva a ningún lado.</h1>
+      <p class="lead">La página que buscás no existe o cambió de lugar.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={url('/apps/')}>Ver las apps</a>
+        <a class="btn btn-ghost" href={url('/')}>Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .center {
+    text-align: center;
+  }
+
+  .hat {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .lead {
+    margin-inline: auto;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+</style>

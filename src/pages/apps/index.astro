@@ -1,0 +1,203 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import PlatformIcon from '../../components/PlatformIcon.astro';
+import { getCatalog, platformNames, type Platform } from '../../lib/catalog';
+import { categories, type CategoryId } from '../../data/apps';
+import { absoluteUrl } from '../../lib/url';
+
+const { apps } = await getCatalog();
+const main = apps.filter((app) => !app.copy.advanced);
+const advanced = apps.filter((app) => app.copy.advanced);
+const usedCategories = Object.keys(categories).filter((id) => main.some((app) => app.copy.category === id)) as CategoryId[];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: apps.map((app, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: absoluteUrl(`/apps/${app.id}/`, Astro.site),
+      name: app.name,
+    })),
+  },
+];
+---
+
+<Base
+  title="Todas las apps"
+  description="El catálogo completo de apps Campesino para Android, Android TV y Android Auto: video, PDF, hábitos, fútbol, velocidad de internet y archivos. Todas gratis."
+  jsonLd={jsonLd}
+>
+  <section class="section page-head">
+    <div class="container">
+      <span class="eyebrow">Catálogo</span>
+      <h1>Todas las apps.</h1>
+      <p class="lead">Gratis, sin cuentas y con su versión más nueva siempre acá. Filtrá por la pantalla donde la vas a usar.</p>
+
+      <div class="filters" role="group" aria-label="Filtrar apps">
+        <div class="filter-row">
+          <button type="button" class="filter" data-filter="platform" data-value="" aria-pressed="true">Todas</button>
+          {
+            (Object.keys(platformNames) as Platform[]).map((platform) => (
+              <button type="button" class="filter" data-filter="platform" data-value={platform} aria-pressed="false">
+                <PlatformIcon platform={platform} size={16} />
+                {platformNames[platform]}
+              </button>
+            ))
+          }
+        </div>
+        <div class="filter-row">
+          <button type="button" class="filter subtle" data-filter="category" data-value="" aria-pressed="true">Cualquier uso</button>
+          {
+            usedCategories.map((id) => (
+              <button type="button" class="filter subtle" data-filter="category" data-value={id} aria-pressed="false">
+                {categories[id].name}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid catalog" id="catalog">
+        {main.map((app) => <AppCard app={app} />)}
+      </div>
+      <p class="no-results muted" hidden>Ninguna app coincide con ese filtro todavía.</p>
+    </div>
+  </section>
+
+  {
+    advanced.length > 0 && (
+      <section class="section advanced">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Para usuarios avanzados</span>
+            <h2>Más control, más responsabilidad.</h2>
+            <p class="lead">
+              Herramientas potentes para quienes ya saben lo que buscan. Usalas para tu contenido o para contenido libre, respetando los derechos de autor.
+            </p>
+          </div>
+          <div class="grid catalog">
+            {advanced.map((app) => <AppCard app={app} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  const state: Record<string, string> = { platform: '', category: '' };
+  const params = new URLSearchParams(location.search);
+  state.platform = params.get('plataforma') ?? '';
+  state.category = params.get('uso') ?? '';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const sections = [...document.querySelectorAll<HTMLElement>('.catalog')].map((grid) => ({
+    grid,
+    cards: [...grid.querySelectorAll<HTMLElement>('.app-card')],
+    wrapper: grid.closest<HTMLElement>('.advanced'),
+  }));
+  const empty = document.querySelector<HTMLElement>('.no-results');
+
+  function apply() {
+    let visible = 0;
+    for (const { cards, wrapper } of sections) {
+      let shown = 0;
+      for (const card of cards) {
+        const platformOk = !state.platform || card.dataset.platforms!.split(' ').includes(state.platform);
+        const categoryOk = !state.category || card.dataset.category === state.category;
+        card.hidden = !(platformOk && categoryOk);
+        if (!card.hidden) shown++;
+      }
+      if (wrapper) wrapper.hidden = shown === 0;
+      else visible += shown;
+    }
+    if (empty) {
+      empty.hidden = visible > 0;
+      empty.textContent = sections.some((section) => section.wrapper && !section.wrapper.hidden)
+        ? 'Las apps para esta pantalla están en la sección para usuarios avanzados, más abajo.'
+        : 'Ninguna app coincide con ese filtro todavía.';
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(state[button.dataset.filter!] === button.dataset.value));
+    }
+    const query = new URLSearchParams();
+    if (state.platform) query.set('plataforma', state.platform);
+    if (state.category) query.set('uso', state.category);
+    history.replaceState(null, '', query.size ? `?${query}` : location.pathname);
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      state[button.dataset.filter!] = button.dataset.value!;
+      apply();
+    });
+  }
+  apply();
+</script>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .filters {
+    display: grid;
+    gap: 0.8rem;
+    margin: 2.5rem 0 2rem;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter:hover {
+    color: var(--text);
+    border-color: var(--straw);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--straw);
+    border-color: var(--straw);
+    color: var(--straw-ink);
+  }
+
+  .filter.subtle {
+    font-size: 0.88rem;
+    padding: 0.45rem 0.95rem;
+  }
+
+  .filter.subtle[aria-pressed='true'] {
+    background: rgba(233, 185, 73, 0.15);
+    color: var(--straw-2);
+  }
+
+  .catalog {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+
+  .advanced {
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+</style>

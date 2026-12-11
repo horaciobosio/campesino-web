@@ -1,0 +1,132 @@
+---
+import { formatDate, formatSize, notesToHtml, FEED_URL, type App, type Release } from '../lib/catalog';
+import { brand } from '../data/brand';
+import { url } from '../lib/url';
+
+interface Props {
+  apps: App[];
+  limit?: number;
+}
+const { apps, limit } = Astro.props;
+
+const entries = apps
+  .flatMap((app) => app.versions.map((release: Release) => ({ app, release })))
+  .sort((a, b) => b.release.date.localeCompare(a.release.date))
+  .slice(0, limit);
+---
+
+{
+  entries.length ? (
+    <ol class="releases">
+      {entries.map(({ app, release }) => (
+        <li class="card release reveal" style={`--accent:${brand[app.id].accent}`}>
+          <a class="release-app" href={url(`/apps/${app.id}/`)}>
+            <img src={url(`/icons/${app.id}.svg`)} alt="" width="52" height="52" loading="lazy" />
+            <span>
+              <strong>{app.name} {release.version}</strong>
+              <time datetime={release.date}>{formatDate(release.date)}</time>
+            </span>
+          </a>
+          <div class="notes" set:html={notesToHtml(release.notes)} />
+          <a class="btn btn-ghost" href={release.apk} download>
+            Descargar · {formatSize(release.size)}
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <div class="card empty reveal">
+      <div>
+        <h3>Las primeras versiones públicas están en camino.</h3>
+        <p class="muted">
+          Cada vez que una app tiene una versión nueva, aparece acá sola, con sus notas y el botón de descarga. Seguí el feed para enterarte primero.
+        </p>
+      </div>
+      <a class="btn btn-ghost" href={FEED_URL}>Seguir por RSS</a>
+    </div>
+  )
+}
+
+<style>
+  .releases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .release {
+    display: grid;
+    grid-template-columns: 260px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 1.6rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .release-app {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .release-app img {
+    border-radius: 22%;
+  }
+
+  .release-app strong {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  .release-app time {
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+
+  .notes :global(h4) {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.4rem;
+  }
+
+  .notes :global(ul) {
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+    color: var(--muted);
+  }
+
+  .notes :global(p) {
+    color: var(--muted);
+  }
+
+  .empty {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .empty p {
+    margin: 0;
+    max-width: 40rem;
+  }
+
+  @media (max-width: 860px) {
+    .release {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .empty {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

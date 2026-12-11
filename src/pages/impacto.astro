@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import { impactProjects } from '../data/apps';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Impacto"
+  description="Legado, Donaciones y Firme: las plataformas con propósito de Campesino. Tecnología que sostiene el legado de un artista, las donaciones y el acceso a un techo propio."
+>
+  <section class="section head">
+    <div class="container">
+      <span class="eyebrow">Impacto</span>
+      <h1>Tecnología con propósito.</h1>
+      <p class="lead">
+        Las mismas manos que hacen las apps construyen plataformas para causas que importan. Simples, transparentes y hechas para durar.
+      </p>
+    </div>
+  </section>
+
+  {
+    impactProjects.map((project, index) => (
+      <section class:list={['section', 'project', { alt: index % 2 === 1 }]} id={project.id} style={`--accent:${project.color}`}>
+        <div class="container project-grid">
+          <div class="reveal">
+            <span class="eyebrow">{String(index + 1).padStart(2, '0')} · {project.url ? 'En línea' : 'Próximamente'}</span>
+            <h2>{project.name}</h2>
+            <p class="tagline">{project.tagline}</p>
+            <p class="lead">{project.text}</p>
+            {project.url ? (
+              <a class="btn btn-primary" href={project.url} rel="noopener">
+                Visitar {project.name}
+              </a>
+            ) : (
+              <span class="chip">Lanzamiento próximo</span>
+            )}
+          </div>
+          <div class="card points reveal">
+            {project.icon && <img src={url(`/icons/${project.icon}.svg`)} alt="" width="72" height="72" loading="lazy" />}
+            <ul>
+              {project.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .head {
+    padding-bottom: 1rem;
+  }
+
+  .project {
+    border-top: 1px solid var(--line);
+    background: radial-gradient(60% 80% at 100% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+  }
+
+  .project.alt {
+    background: radial-gradient(60% 80% at 0% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--bg-2);
+  }
+
+  .project .eyebrow {
+    color: var(--accent);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .tagline {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  .lead {
+    margin-bottom: 2rem;
+  }
+
+  .points {
+    padding: 2.2rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  .points img {
+    border-radius: 22%;
+    margin-bottom: 1.5rem;
+  }
+
+  .points ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .points li {
+    padding-left: 1.6rem;
+    position: relative;
+    font-size: 1.05rem;
+  }
+
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

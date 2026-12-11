@@ -1,0 +1,93 @@
+---
+interface Props {
+  title: string;
+  url: string;
+}
+const { title, url } = Astro.props;
+const text = encodeURIComponent(`${title} ${url}`);
+const links = [
+  { name: 'WhatsApp', href: `https://wa.me/?text=${text}`, d: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z' },
+  { name: 'Telegram', href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, d: 'M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9-8.1c.4-.4-.1-.6-.6-.2L6.4 13 1.6 11.5c-1-.3-1-1 .2-1.5l18.8-7.2c.9-.3 1.6.2 1.3 1.5Z' },
+  { name: 'X', href: `https://x.com/intent/post?text=${text}`, d: 'M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.4L5.4 21H2.3l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z' },
+];
+---
+
+<div class="share">
+  <p class="label">Pasala a quien le sirva</p>
+  <div class="buttons">
+    {
+      links.map((link) => (
+        <a class="share-btn" href={link.href} target="_blank" rel="noopener" aria-label={`Compartir en ${link.name}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={link.d} /></svg>
+        </a>
+      ))
+    }
+    <button class="share-btn copy" type="button" data-url={url} aria-label="Copiar el enlace">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v13h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16h-9V7h9v14Z" /></svg>
+      <span class="copied" role="status"></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.share-btn.copy')) {
+    button.addEventListener('click', async () => {
+      const status = button.querySelector('.copied');
+      try {
+        if (navigator.share) {
+          await navigator.share({ url: button.dataset.url });
+          return;
+        }
+        await navigator.clipboard.writeText(button.dataset.url!);
+        if (status) status.textContent = 'Enlace copiado';
+        setTimeout(() => status && (status.textContent = ''), 2000);
+      } catch {
+        /* the person closed the share sheet */
+      }
+    });
+  }
+</script>
+
+<style>
+  .share {
+    margin-top: 2rem;
+  }
+
+  .label {
+    font-size: 0.9rem;
+    color: var(--faint);
+    margin-bottom: 0.7rem;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .share-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .share-btn:hover {
+    color: var(--accent, var(--straw));
+    border-color: var(--accent, var(--straw));
+  }
+
+  .copied {
+    position: absolute;
+    top: 115%;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    color: var(--straw);
+  }
+</style>

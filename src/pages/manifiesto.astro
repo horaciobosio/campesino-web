@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { url } from '../lib/url';
+
+const principles = [
+  ['Tus datos son tuyos.', 'Tu música va a tu OneDrive, tus PDF no salen del teléfono, tus videos quedan en tu galería. No vendemos lo que hacés.'],
+  ['Funciona sin señal.', 'Si una herramienta necesita internet para algo que podría hacer sola, está mal hecha.'],
+  ['Una cosa, bien hecha.', 'Cada app resuelve un problema. No hay apps que hacen de todo y nada bien.'],
+  ['Sin vueltas.', 'Se instala, se abre y se usa. Sin registro obligatorio, sin tutoriales de diez pantallas.'],
+  ['En todas tus pantallas.', 'Teléfono, tablet, TV y auto, cuando tiene sentido.'],
+  ['Hecho a la vista.', 'Publicamos cada versión con sus notas. Lo que tomamos del software libre lo devolvemos.'],
+  ['Tecnología con propósito.', 'Parte de lo que construimos sostiene causas: donaciones, el legado de un artista, un techo propio.'],
+];
+
+const rules = [
+  'Hace una tarea principal que se entiende en una frase.',
+  'Funciona sin cuenta, o usa una cuenta que ya es tuya (Google, Microsoft).',
+  'Guarda los archivos en carpetas que ves y te podés llevar.',
+  'Trae notas de versión en español, en lenguaje simple.',
+  'Comparte la identidad de la suite: ícono, colores y el nombre Campesino.',
+];
+---
+
+<Base title="Manifiesto" description="Campesino hace herramientas simples para gente que trabaja con las manos ocupadas. Siete principios y cinco reglas que cumple cada app.">
+  <section class="section intro">
+    <div class="container narrow">
+      <Logo size={64} />
+      <span class="eyebrow">Manifiesto</span>
+      <h1>Herramientas simples para gente que trabaja con las manos ocupadas.</h1>
+      <p class="opening">
+        El campesino no compra lo que puede hacer, no tira lo que puede arreglar y no le pide permiso a nadie para trabajar su tierra. <strong>Así pensamos el software.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="section principles">
+    <div class="container narrow">
+      <ol>
+        {
+          principles.map(([title, text], index) => (
+            <li class="reveal">
+              <span class="n">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section rules">
+    <div class="container narrow">
+      <span class="eyebrow">El manifiesto de los productos</span>
+      <h2 class="rules-title">Cada app Campesino cumple cinco reglas antes de publicarse.</h2>
+      <ul>
+        {
+          rules.map((rule) => (
+            <li class="card reveal">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" /></svg>
+              {rule}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="container narrow center">
+      <p class="motto">Campesino.<br /><em>Herramientas que trabajan como vos.</em></p>
+      <a class="btn btn-primary" href={url('/apps/')}>Conocer las apps</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .intro :global(svg) {
+    margin-bottom: 2rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+  }
+
+  .opening {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 2rem;
+  }
+
+  .opening strong {
+    color: var(--straw);
+    font-weight: 600;
+  }
+
+  .principles {
+    padding-top: 0;
+  }
+
+  .principles ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .principles li {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.5rem;
+    padding-block: 2.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .n {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--straw);
+    line-height: 1;
+  }
+
+  .principles h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .principles p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .rules {
+    background: var(--bg-2);
+    border-block: 1px solid var(--line);
+  }
+
+  .rules-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  }
+
+  .rules ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .rules li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.2rem 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  .rules svg {
+    flex: none;
+    color: var(--straw);
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .motto {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+  }
+
+  .motto em {
+    color: var(--straw);
+  }
+
+  @media (max-width: 600px) {
+    .principles li {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>

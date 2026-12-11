@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import ReleaseList from '../components/ReleaseList.astro';
+import { getCatalog, FEED_URL } from '../lib/catalog';
+
+const { apps } = await getCatalog();
+---
+
+<Base title="Novedades" description="Todas las versiones nuevas de las apps Campesino, con sus notas en español y la descarga directa. También por RSS.">
+  <section class="section head">
+    <div class="container">
+      <span class="eyebrow">Novedades</span>
+      <h1>Lo último de cada app.</h1>
+      <p class="lead">
+        Cada versión que publicamos aparece acá sola, apenas sale, con lo que cambió explicado en simple. Nada de «mejoras de rendimiento» sin detalle.
+      </p>
+      <a class="btn btn-ghost" href={FEED_URL}>Seguir por RSS</a>
+    </div>
+  </section>
+  <section class="section list">
+    <div class="container">
+      <ReleaseList apps={apps} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-bottom: 2rem;
+  }
+
+  .head .lead {
+    margin-bottom: 2rem;
+  }
+
+  .list {
+    padding-top: 0;
+  }
+</style>
