@@ -357,7 +357,7 @@ const jsonLd = [
     aspect-ratio: 1;
     width: min(100%, 520px);
     margin-inline: auto;
-    --radius-orbit: 218px;
+    container-type: inline-size;
   }
 
   .orbit-ring {
@@ -390,6 +390,7 @@ const jsonLd = [
 
   .orbit-item {
     --angle: calc(360deg / var(--n) * var(--i));
+    --radius-orbit: 42cqw;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -731,7 +732,6 @@ const jsonLd = [
 
     .orbit {
       width: min(100%, 380px);
-      --radius-orbit: 160px;
     }
 
     .impact-grid {
@@ -764,7 +764,6 @@ const jsonLd = [
 
     .orbit {
       width: 280px;
-      --radius-orbit: 118px;
     }
   }
 
