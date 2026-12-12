@@ -271,6 +271,36 @@ export const appCopy: AppCopy[] = [
     keywords: [],
     note: 'Descargá solo contenido libre o que tengas derecho a copiar.',
   },
+  {
+    id: 'pass',
+    category: 'utilidades',
+    headline: 'Todas tus contraseñas, bajo una sola llave.',
+    lead: 'Un gestor de contraseñas que cifra todo en tu teléfono con una contraseña maestra que solo vos sabés, y lo abre con tu huella.',
+    problem: 'Repetir la misma contraseña en todos lados es cómodo hasta que se filtra una.',
+    solution: 'Una contraseña distinta y fuerte para cada cuenta, guardada en una bóveda cifrada que se abre con tu huella.',
+    benefits: [
+      { title: 'Cifrado serio', text: 'Formato KeePass 4 con Argon2id y ChaCha20: lo mismo que usan los gestores de código abierto más auditados.' },
+      { title: 'Se abre con la huella', text: 'La clave queda en el chip seguro del teléfono y se invalida si alguien suma una huella nueva.' },
+      { title: 'Tu OneDrive, si querés', text: 'Una copia cifrada en una carpeta propia de tu OneDrive, al día entre tus teléfonos. Microsoft no puede leerla.' },
+      { title: 'Sin encierro', text: 'El archivo abre en KeePassXC en la computadora y en KeePassDX en Android.' },
+    ],
+    features: [
+      'Generador de contraseñas',
+      'Bloqueo automático al salir',
+      'Portapapeles que se borra solo',
+      'Sin capturas de pantalla',
+      'Sincronización con OneDrive opcional',
+      'Importa y exporta archivos .kdbx',
+    ],
+    audience: ['Quien usa la misma contraseña en todos lados', 'Quien ya usa KeePass y quiere una app simple', 'Familias que cuidan sus cuentas'],
+    faq: [
+      { q: '¿Qué pasa si olvido la contraseña maestra?', a: 'Nadie puede abrir la bóveda, ni Campesino ni Microsoft. Elegí una frase que recuerdes.' },
+      { q: '¿Necesito OneDrive?', a: 'No. La bóveda vive en tu teléfono; OneDrive es una copia opcional.' },
+      { q: '¿Puedo usarla en la computadora?', a: 'Sí. Exportás el archivo .kdbx o lo tomás de OneDrive y lo abrís con KeePassXC.' },
+    ],
+    seoDescription: 'Gestor de contraseñas para Android compatible con KeePass: cifrado Argon2id y ChaCha20, huella digital y sincronización opcional con OneDrive.',
+    keywords: ['gestor de contraseñas android', 'keepass android', 'guardar contraseñas seguro', 'administrador de contraseñas onedrive'],
+  },
 ];
 
 export const copyById = new Map(appCopy.map((app) => [app.id, app]));
