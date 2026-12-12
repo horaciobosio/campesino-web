@@ -5,15 +5,15 @@ import { url } from '../lib/url';
 ---
 
 <Base
-  title="Impacto"
-  description="Legado, Donaciones y Firme: las plataformas con propósito de Campesino. Tecnología que sostiene el legado de un artista, las donaciones y el acceso a un techo propio."
+  title="Proyectos de Campesino Solutions"
+  description="Legado, Donaciones y Firme: plataformas con marca propia creadas por Campesino Solutions. Tecnología que sostiene el legado de un artista, las donaciones y el acceso a un techo propio."
 >
   <section class="section head">
     <div class="container">
-      <span class="eyebrow">Impacto</span>
-      <h1>Tecnología con propósito.</h1>
+      <span class="eyebrow">Campesino Solutions · Proyectos</span>
+      <h1>Plataformas con marca propia.</h1>
       <p class="lead">
-        Las mismas manos que hacen las apps construyen plataformas para causas que importan. Simples, transparentes y hechas para durar.
+        Legado, Donaciones y Firme no son productos Campesino: cada una tiene su propia marca. Las diseñamos y construimos desde Campesino Solutions, con la misma tecnología que ofrecemos a cualquier organización.
       </p>
     </div>
   </section>
@@ -26,6 +26,7 @@ import { url } from '../lib/url';
             <span class="eyebrow">{String(index + 1).padStart(2, '0')} · {project.url ? 'En línea' : 'Próximamente'}</span>
             <h2>{project.name}</h2>
             <p class="tagline">{project.tagline}</p>
+            <p class="credit">Creada por Campesino Solutions</p>
             <p class="lead">{project.text}</p>
             {project.url ? (
               <a class="btn btn-primary" href={project.url} rel="noopener">
@@ -47,9 +48,41 @@ import { url } from '../lib/url';
       </section>
     ))
   }
+  <section class="section">
+    <div class="container">
+      <div class="card more-solutions reveal">
+        <div>
+          <h2>¿Querés una plataforma así para tu organización?</h2>
+          <p class="lead">Mirá qué hacemos en Campesino Solutions: tokenización, plataformas web, apps, Azure, Cloudflare y automatización.</p>
+        </div>
+        <a class="btn btn-primary" href={url('/soluciones/')}>Ver soluciones</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .more-solutions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.8rem, 5vw, 3rem);
+  }
+
+  .more-solutions .lead {
+    margin: 0;
+  }
+
+  .credit {
+    margin: -0.4rem 0 1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
   .head {
     padding-bottom: 1rem;
   }

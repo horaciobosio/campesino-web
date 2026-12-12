@@ -56,7 +56,13 @@ const jsonLd = [
 ];
 ---
 
-<Base title={`${app.name}: ${app.tagline}`} description={copy.seoDescription} image={`/og/${app.id}.png`} jsonLd={jsonLd}>
+<Base
+  title={`${app.name}: ${app.tagline}`}
+  description={copy.seoDescription}
+  image={`/og/${app.id}.png`}
+  jsonLd={copy.advanced ? [] : jsonLd}
+  noindex={copy.advanced}
+>
   <div style={`--accent:${colors.accent};--deep:${colors.deep};--mid:${colors.mid}`}>
     <section class="app-hero">
       <div class="hero-bg" aria-hidden="true"></div>

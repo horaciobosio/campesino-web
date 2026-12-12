@@ -5,6 +5,9 @@ export const contact = {
   email: '',
   whatsapp: '',
   fallback: 'https://github.com/horaciobosio',
+  // Where people donate to keep the apps free (a payment or donation page). The footer shows
+  // an "Apoyá Campesino" link only once this is set.
+  donate: '',
 };
 
 export function contactHref(subject = 'Quiero hablar de un proyecto') {

@@ -9,13 +9,14 @@ import { absoluteUrl } from '../../lib/url';
 const { apps } = await getCatalog();
 const main = apps.filter((app) => !app.copy.advanced);
 const advanced = apps.filter((app) => app.copy.advanced);
+const mainPlatforms = (Object.keys(platformNames) as Platform[]).filter((platform) => main.some((app) => app.platforms.includes(platform)));
 const usedCategories = Object.keys(categories).filter((id) => main.some((app) => app.copy.category === id)) as CategoryId[];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: apps.map((app, index) => ({
+    itemListElement: main.map((app, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       url: absoluteUrl(`/apps/${app.id}/`, Astro.site),
@@ -40,7 +41,7 @@ const jsonLd = [
         <div class="filter-row">
           <button type="button" class="filter" data-filter="platform" data-value="" aria-pressed="true">Todas</button>
           {
-            (Object.keys(platformNames) as Platform[]).map((platform) => (
+            mainPlatforms.map((platform) => (
               <button type="button" class="filter" data-filter="platform" data-value={platform} aria-pressed="false">
                 <PlatformIcon platform={platform} size={16} />
                 {platformNames[platform]}
@@ -72,7 +73,7 @@ const jsonLd = [
       <section class="section advanced">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow">Para usuarios avanzados</span>
+            <span class="eyebrow">Avanzado</span>
             <h2>Más control, más responsabilidad.</h2>
             <p class="lead">
               Herramientas potentes para quienes ya saben lo que buscan. Usalas para tu contenido o para contenido libre, respetando los derechos de autor.
@@ -117,7 +118,7 @@ const jsonLd = [
     if (empty) {
       empty.hidden = visible > 0;
       empty.textContent = sections.some((section) => section.wrapper && !section.wrapper.hidden)
-        ? 'Las apps para esta pantalla están en la sección para usuarios avanzados, más abajo.'
+        ? 'Las apps para esta pantalla están en la sección Avanzado, más abajo.'
         : 'Ninguna app coincide con ese filtro todavía.';
     }
     for (const button of buttons) {

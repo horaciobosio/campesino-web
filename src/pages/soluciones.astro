@@ -8,7 +8,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Soluciones tecnológicas de Campesino',
+    name: 'Campesino Solutions',
     itemListElement: solutions.map((solution, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -16,7 +16,7 @@ const jsonLd = [
         '@type': 'Service',
         name: solution.name,
         description: solution.pitch,
-        provider: { '@type': 'Organization', name: 'Campesino' },
+        provider: { '@type': 'Organization', name: 'Campesino Solutions' },
         url: absoluteUrl(`/soluciones/#${solution.id}`, Astro.site),
       },
     })),
@@ -25,14 +25,14 @@ const jsonLd = [
 ---
 
 <Base
-  title="Soluciones tecnológicas"
+  title="Campesino Solutions: soluciones tecnológicas"
   description="Tokenización de activos, plataformas web y marketplaces, apps para Android, TV y auto, nube en Azure, seguridad con Cloudflare y automatización. Tecnología que trabaja como vos."
   jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container">
-      <span class="eyebrow">Soluciones</span>
+      <span class="eyebrow">Campesino Solutions</span>
       <h1>La misma tecnología de nuestras apps, <em>trabajando para tu negocio.</em></h1>
       <p class="lead">
         Tokenizamos activos, construimos plataformas y apps, y las ponemos a correr en Azure y Cloudflare con publicación automática. Lo hacemos con el mismo criterio de nuestra suite: simple, a la vista y hecho para durar.

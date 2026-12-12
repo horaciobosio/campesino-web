@@ -13,8 +13,12 @@ import { url, absoluteUrl } from '../lib/url';
 
 const { apps } = await getCatalog();
 const featured = apps.filter((app) => app.copy.featured);
-const orbit = apps.filter((app) => !app.copy.advanced);
-const platformCount = (platform: Platform) => apps.filter((app) => app.platforms.includes(platform)).length;
+// Advanced apps (Music, Tube+, Torrent) live only in the catalog's Avanzado section and are
+// never promoted here: not in the orbit, the ticker, the screen counts or the news.
+const promoted = apps.filter((app) => !app.copy.advanced);
+const orbit = promoted;
+const platformCount = (platform: Platform) => promoted.filter((app) => app.platforms.includes(platform)).length;
+const screenCount = new Set(promoted.flatMap((app) => app.platforms)).size;
 const qr = await QRCode.toString(absoluteUrl('/apps/', Astro.site), {
   type: 'svg',
   margin: 1,
@@ -29,7 +33,7 @@ const principles = [
 ];
 
 const faqs = [
-  { q: '¿Las apps son gratis?', a: 'Sí. Todas se descargan gratis. CountUp muestra anuncios, que se quitan con una compra única.' },
+  { q: '¿Las apps son gratis?', a: 'Sí. Las apps Campesino son gratis y se sostienen con donaciones de quienes las usan. Solo en casos puntuales una app tiene anuncios o una versión Pro: hoy es el caso de CountUp, cuyos anuncios se quitan con una compra única.' },
   { q: '¿Es seguro instalar un APK desde acá?', a: 'Cada APK está firmado siempre con la misma clave y publicamos su huella SHA-256 para que puedas verificarlo. En la guía de instalación te mostramos cómo.' },
   { q: '¿Cómo me entero de una versión nueva?', a: 'La página de cada app muestra siempre la última versión con sus notas. También podés seguir el feed RSS de novedades.' },
   { q: '¿Necesito crear una cuenta?', a: 'No. Ninguna app te pide una cuenta de Campesino. Las que usan una nube, usan la tuya (Google o Microsoft).' },
@@ -73,9 +77,9 @@ const jsonLd = [
           <a class="btn btn-ghost" href={url('/soluciones/')}>Soluciones para organizaciones</a>
         </div>
         <dl class="stats">
-          <div><dt>Apps propias</dt><dd>{apps.length}</dd></div>
+          <div><dt>Apps propias</dt><dd>{promoted.length}</dd></div>
           <div><dt>Soluciones</dt><dd>{solutions.length}</dd></div>
-          <div><dt>Pantallas</dt><dd>3</dd></div>
+          <div><dt>Pantallas</dt><dd>{screenCount}</dd></div>
           <div><dt>Plataformas web</dt><dd>3</dd></div>
         </dl>
       </div>
@@ -103,7 +107,7 @@ const jsonLd = [
       {
         [0, 1].map((copy) => (
           <ul aria-hidden={copy === 1 ? 'true' : undefined}>
-            {apps.map((app) => (
+            {promoted.map((app) => (
               <li style={`--accent:${brand[app.id].accent}`}>
                 <img src={url(`/icons/${app.id}.svg`)} alt="" width="28" height="28" loading="lazy" />
                 {app.tagline}
@@ -133,7 +137,7 @@ const jsonLd = [
     <div class="container">
       <div class="solutions-head reveal">
         <div>
-          <span class="eyebrow">Soluciones para organizaciones</span>
+          <span class="eyebrow">Campesino Solutions</span>
           <h2>Más que apps.<br />Tecnología a tu medida.</h2>
         </div>
         <div>
@@ -189,8 +193,8 @@ const jsonLd = [
     <div class="container screens">
       <div class="reveal">
         <span class="eyebrow">En todas tus pantallas</span>
-        <h2>Del bolsillo al living, y al auto.</h2>
-        <p class="lead">Muchas apps Campesino tienen un diseño propio para Android TV, pensado para el control remoto, y algunas te acompañan en Android Auto.</p>
+        <h2>Del bolsillo al living.</h2>
+        <p class="lead">Muchas apps Campesino tienen un diseño propio para Android TV, pensado para el control remoto y para usarse desde el sillón.</p>
       </div>
       <div class="screen-list">
         {
@@ -198,7 +202,6 @@ const jsonLd = [
             [
               ['phone', 'Teléfono y tablet', 'Todas las apps.'],
               ['tv', 'Android TV', 'Resultados de fútbol, test de velocidad, tus días y tus archivos en la pantalla grande.'],
-              ['auto', 'Android Auto', 'Tu música y tus videos, en la ruta.'],
             ] as const
           ).map(([platform, name, text]) => (
             <a class="card screen reveal" href={url(`/apps/?plataforma=${platform}`)}>
@@ -256,16 +259,16 @@ const jsonLd = [
         <h2>Siempre en la última versión.</h2>
         <p class="lead">Cada versión nueva aparece acá apenas se publica, con sus notas en lenguaje simple.</p>
       </div>
-      <ReleaseList apps={apps} limit={4} />
+      <ReleaseList apps={promoted} limit={4} />
     </div>
   </section>
 
   <section class="section impact-teaser">
     <div class="container">
       <div class="section-head center reveal">
-        <span class="eyebrow">Impacto</span>
-        <h2>Tecnología con propósito.</h2>
-        <p class="lead">Parte de lo que construimos sostiene causas: el legado de un artista, las donaciones que llegan a quien las necesita, un techo propio.</p>
+        <span class="eyebrow">Campesino Solutions · Proyectos</span>
+        <h2>Plataformas con marca propia.</h2>
+        <p class="lead">Creadas por Campesino Solutions para causas que importan: el legado de un artista, las donaciones que llegan a quien las necesita, un techo propio.</p>
       </div>
       <div class="grid impact-grid">
         {

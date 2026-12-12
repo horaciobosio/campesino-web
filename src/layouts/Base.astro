@@ -9,9 +9,10 @@ interface Props {
   description: string;
   image?: string;
   jsonLd?: object[];
+  noindex?: boolean;
 }
 
-const { title, description, image = '/og/home.png', jsonLd = [] } = Astro.props;
+const { title, description, image = '/og/home.png', jsonLd = [], noindex = false } = Astro.props;
 const fullTitle = title.includes('Campesino') ? title : `${title} · Campesino`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = absoluteUrl(image, Astro.site);
@@ -23,7 +24,7 @@ const nav = [
   { href: '/apps/', label: 'Apps' },
   { href: '/soluciones/', label: 'Soluciones' },
   { href: '/novedades/', label: 'Novedades' },
-  { href: '/impacto/', label: 'Impacto' },
+  { href: '/impacto/', label: 'Proyectos' },
   { href: '/manifiesto/', label: 'Manifiesto' },
   { href: '/instalar/', label: 'Cómo instalar' },
 ];
@@ -37,6 +38,7 @@ const organization = {
   slogan: 'Herramientas que trabajan como vos.',
   description: 'Apps para Android, TV y auto, y soluciones tecnológicas: tokenización, plataformas web, nube en Azure, Cloudflare y automatización.',
 };
+import { contact } from '../data/site';
 ---
 
 <!doctype html>
@@ -47,6 +49,7 @@ const organization = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title="Campesino: novedades" href={FEED_URL} />
@@ -130,9 +133,10 @@ const organization = {
           <ul>
             <li><a href={url('/soluciones/')}>Soluciones</a></li>
             <li><a href={url('/manifiesto/')}>Manifiesto</a></li>
-            <li><a href={url('/impacto/')}>Impacto</a></li>
+            <li><a href={url('/impacto/')}>Proyectos</a></li>
             <li><a href={url('/novedades/')}>Novedades</a></li>
             <li><a href={url('/privacidad/')}>Privacidad</a></li>
+            {contact.donate && <li><a href={contact.donate} rel="noopener">Apoyá Campesino</a></li>}
           </ul>
         </div>
         <div>
