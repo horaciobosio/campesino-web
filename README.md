@@ -10,6 +10,8 @@ El sitio de Campesino: el catálogo de apps, las novedades, el manifiesto y los 
 | Textos de venta de cada app (titular, beneficios, preguntas) | `src/data/apps.ts` |
 | Colores de cada app | `src/data/brand.ts`, los mismos de `CampesinoSuite/generate.py` |
 | Proyectos de Impacto | `impactProjects` en `src/data/apps.ts` |
+| Soluciones y tecnologías | `src/data/solutions.ts` |
+| Contacto de los botones «Hablemos» | `src/data/site.ts` |
 
 El build lee el `catalogo.json` publicado; si GitHub no responde, usa la copia `src/data/catalogo.snapshot.json`. Además, cada página vuelve a leer el catálogo en el navegador: una versión publicada hace un minuto ya aparece con su botón de descarga, antes del próximo build.
 

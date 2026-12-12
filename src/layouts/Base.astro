@@ -21,6 +21,7 @@ const anyDownload = apps.some((app) => app.latest);
 
 const nav = [
   { href: '/apps/', label: 'Apps' },
+  { href: '/soluciones/', label: 'Soluciones' },
   { href: '/novedades/', label: 'Novedades' },
   { href: '/impacto/', label: 'Impacto' },
   { href: '/manifiesto/', label: 'Manifiesto' },
@@ -34,6 +35,7 @@ const organization = {
   url: absoluteUrl('/', Astro.site),
   logo: absoluteUrl('/favicon.svg', Astro.site),
   slogan: 'Herramientas que trabajan como vos.',
+  description: 'Apps para Android, TV y auto, y soluciones tecnológicas: tokenización, plataformas web, nube en Azure, Cloudflare y automatización.',
 };
 ---
 
@@ -106,7 +108,7 @@ const organization = {
             <Logo size={30} />
             <span>Campesino</span>
           </a>
-          <p class="muted">Herramientas que trabajan como vos. Apps simples, sin cuentas, que respetan lo que es tuyo.</p>
+          <p class="muted">Herramientas que trabajan como vos. Apps simples para el día a día y soluciones tecnológicas para organizaciones.</p>
           <a class="chip" href={FEED_URL}>
             <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3a16 16 0 0 1 16 16h-3A13 13 0 0 0 5 6V3Zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7V9Zm2 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" /></svg>
             Seguí las novedades por RSS
@@ -126,6 +128,7 @@ const organization = {
         <div>
           <h2 class="footer-title">Campesino</h2>
           <ul>
+            <li><a href={url('/soluciones/')}>Soluciones</a></li>
             <li><a href={url('/manifiesto/')}>Manifiesto</a></li>
             <li><a href={url('/impacto/')}>Impacto</a></li>
             <li><a href={url('/novedades/')}>Novedades</a></li>

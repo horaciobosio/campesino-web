@@ -34,7 +34,7 @@ export interface AppCopy {
 export const categories: Record<CategoryId, { name: string; blurb: string }> = {
   creadores: { name: 'Creadores', blurb: 'Grabá, editá y publicá desde el teléfono.' },
   utilidades: { name: 'Utilidades', blurb: 'Herramientas que resuelven una tarea y se van.' },
-  'vida-diaria': { name: 'Vida diaria', blurb: 'Hábitos, rachas y el fútbol de todos los días.' },
+  'vida-diaria': { name: 'Vida diaria', blurb: 'Hábitos, rachas y los resultados de cada fecha.' },
   'musica-video': { name: 'Música y video', blurb: 'Para usuarios que quieren control total.' },
 };
 
@@ -132,9 +132,9 @@ export const appCopy: AppCopy[] = [
     id: 'sports',
     category: 'vida-diaria',
     featured: true,
-    headline: 'El fútbol en vivo, en tu TV y en tu bolsillo.',
+    headline: 'Todos los resultados, al instante. En tu TV y en tu bolsillo.',
     lead: 'Resultados en vivo de 12 torneos, actualizados cada 30 segundos, con un diseño hecho para manejar con el control remoto.',
-    problem: 'Seguir varios partidos a la vez es saltar entre apps llenas de publicidad, y casi ninguna está pensada para la TV.',
+    problem: 'Saber cómo van varios partidos a la vez es saltar entre apps llenas de publicidad, y casi ninguna está pensada para la TV.',
     solution: 'Doce torneos en vivo en una sola app, con un diseño pensado para la TV.',
     benefits: [
       { title: '12 torneos en un lugar', text: 'Liga Profesional, Primera Nacional, Copa Argentina, Libertadores, Sudamericana, Champions, LaLiga, MLS, Copa América, Eliminatorias, Mundial y Mundial de Clubes.' },
@@ -144,7 +144,7 @@ export const appCopy: AppCopy[] = [
     features: ['Marcadores en vivo', 'Fixture por fecha', 'Horarios en tu zona', 'Teléfono, tablet y Android TV'],
     audience: ['Hinchas del fútbol argentino y sudamericano', 'Quien sigue varias ligas', 'Usuarios de Android TV'],
     faq: [
-      { q: '¿Transmite los partidos?', a: 'No. Muestra resultados, goles y horarios en vivo; no transmite video.' },
+      { q: '¿Sirve para ver los partidos?', a: 'No: es una app de resultados. Muestra marcadores, goles y horarios en vivo; no transmite video.' },
       { q: '¿Qué torneos sigue?', a: 'Doce, desde la Liga Profesional y la Copa Argentina hasta la Champions y el Mundial.' },
     ],
     seoDescription: 'Resultados de fútbol en vivo para Android y Android TV: Liga Profesional, Libertadores, Champions y 9 torneos más, actualizados cada 30 segundos.',
@@ -291,8 +291,8 @@ export const impactProjects: ImpactProject[] = [
     id: 'legado',
     name: 'Legado',
     tagline: 'La obra de un artista, cuidada para siempre.',
-    text: 'El sitio de la fundación: catálogo de obras, coleccionistas y adquisiciones, con certificados de autenticidad digitales.',
-    points: ['Catálogo de obras', 'Certificados de autenticidad', 'Coleccionistas y adquisiciones', 'App de administración propia'],
+    text: 'El sitio de la fundación: catálogo de obras, coleccionistas y adquisiciones, con certificados de autenticidad digitales y obras tokenizadas.',
+    points: ['Catálogo de obras', 'Certificados de autenticidad', 'Obras tokenizadas (NFT)', 'Coleccionistas y adquisiciones', 'App de administración propia'],
     url: 'https://artist-brand-bf5f1.web.app',
     icon: 'legado',
     color: '#85B7EB',

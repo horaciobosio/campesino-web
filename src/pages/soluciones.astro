@@ -1,0 +1,410 @@
+---
+import Base from '../layouts/Base.astro';
+import { solutions, techGroups, process } from '../data/solutions';
+import { contactHref } from '../data/site';
+import { url, absoluteUrl } from '../lib/url';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Soluciones tecnológicas de Campesino',
+    itemListElement: solutions.map((solution, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: solution.name,
+        description: solution.pitch,
+        provider: { '@type': 'Organization', name: 'Campesino' },
+        url: absoluteUrl(`/soluciones/#${solution.id}`, Astro.site),
+      },
+    })),
+  },
+];
+---
+
+<Base
+  title="Soluciones tecnológicas"
+  description="Tokenización de activos, plataformas web y marketplaces, apps para Android, TV y auto, nube en Azure, seguridad con Cloudflare y automatización. Tecnología que trabaja como vos."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <span class="eyebrow">Soluciones</span>
+      <h1>La misma tecnología de nuestras apps, <em>trabajando para tu negocio.</em></h1>
+      <p class="lead">
+        Tokenizamos activos, construimos plataformas y apps, y las ponemos a correr en Azure y Cloudflare con publicación automática. Lo hacemos con el mismo criterio de nuestra suite: simple, a la vista y hecho para durar.
+      </p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={contactHref()}>Hablemos de tu proyecto</a>
+        <a class="btn btn-ghost" href="#tecnologia">Ver tecnologías</a>
+      </div>
+      <nav class="jump" aria-label="Soluciones">
+        {
+          solutions.map((solution) => (
+            <a class="chip" href={`#${solution.id}`} style={`--accent:${solution.color}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={solution.icon} /></svg>
+              {solution.name}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  {
+    solutions.map((solution, index) => (
+      <section class:list={['section', 'solution', { alt: index % 2 === 1 }]} id={solution.id} style={`--accent:${solution.color}`}>
+        <div class="container solution-grid">
+          <div class="reveal">
+            <span class="icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={solution.icon} /></svg>
+            </span>
+            <span class="eyebrow">{String(index + 1).padStart(2, '0')} · Solución</span>
+            <h2>{solution.name}</h2>
+            <p class="lead">{solution.pitch}</p>
+            <p class="problem"><strong>El problema:</strong> {solution.problem}</p>
+            <ul class="stack" aria-label="Tecnologías">
+              {solution.stack.map((tech) => <li>{tech}</li>)}
+            </ul>
+          </div>
+          <div class="side reveal">
+            <div class="card deliver">
+              <h3>Qué entregamos</h3>
+              <ul>
+                {solution.deliver.map((item) => (
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" /></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a class="card proof" href={url(solution.proof.href)}>
+              <span class="proof-label">En la práctica · {solution.proof.label}</span>
+              <span>{solution.proof.text}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section tech" id="tecnologia">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tecnología</span>
+        <h2>Herramientas probadas, elegidas para cada trabajo.</h2>
+        <p class="lead">No usamos una tecnología porque está de moda. Usamos la que resuelve el problema y se puede mantener por años.</p>
+      </div>
+      <div class="grid tech-grid">
+        {
+          techGroups.map((group) => (
+            <div class="card tech-card reveal">
+              <h3>{group.name}</h3>
+              <p class="muted">{group.text}</p>
+              <ul>
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Del problema a algo que funciona, en cuatro pasos.</h2>
+      </div>
+      <ol class="steps">
+        {
+          process.map((step, index) => (
+            <li class="card reveal">
+              <span class="n">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.name}</h3>
+              <p class="muted">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>¿Tenés un proyecto?</h2>
+        <p class="lead">Contanos qué querés resolver. Te respondemos con una propuesta concreta: qué haríamos, con qué tecnología y en qué tiempos.</p>
+        <a class="btn btn-primary" href={contactHref()}>Hablemos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3rem, 8vw, 6rem) 3rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(45% 60% at 85% 20%, rgba(93, 169, 233, 0.16), transparent 70%),
+      radial-gradient(40% 50% at 10% 0%, rgba(233, 185, 73, 0.12), transparent 70%);
+  }
+
+  h1 {
+    max-width: 18ch;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--straw);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 2rem 0 2.5rem;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .jump a {
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .solution {
+    border-top: 1px solid var(--line);
+    background: radial-gradient(55% 80% at 100% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+  }
+
+  .solution.alt {
+    background: radial-gradient(55% 80% at 0% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%), var(--bg-2);
+  }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .solution .eyebrow {
+    color: var(--accent);
+  }
+
+  .problem {
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .problem strong {
+    color: var(--text);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .stack li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .side {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .deliver {
+    padding: 2rem;
+  }
+
+  .deliver h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .deliver ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .deliver li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .deliver svg {
+    flex: none;
+    color: var(--accent);
+    margin-top: 0.25rem;
+  }
+
+  .proof {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    padding: 1.4rem 1.6rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .proof:hover {
+    transform: translateX(6px);
+    border-color: var(--accent);
+  }
+
+  .proof-label {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .arrow {
+    color: var(--accent);
+    font-size: 1.3rem;
+    align-self: center;
+  }
+
+  .tech {
+    border-top: 1px solid var(--line);
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .tech-card {
+    padding: 1.8rem;
+  }
+
+  .tech-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .tech-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+
+  .tech-card li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(255, 236, 200, 0.06);
+    border: 1px solid var(--line);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+  }
+
+  .steps li {
+    padding: 1.8rem;
+  }
+
+  .n {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--straw);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .steps h3 {
+    font-size: 1.3rem;
+  }
+
+  .cta-card {
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border-radius: 32px;
+    text-align: center;
+    background: radial-gradient(80% 120% at 50% 0%, rgba(233, 185, 73, 0.22), transparent 60%), linear-gradient(135deg, #2a1f0e, #15100a);
+    border: 1px solid rgba(233, 185, 73, 0.25);
+  }
+
+  .cta-card .lead {
+    margin: 0 auto 2rem;
+  }
+
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .solution-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
