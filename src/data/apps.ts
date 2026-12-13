@@ -305,12 +305,16 @@ export const appCopy: AppCopy[] = [
 
 export const copyById = new Map(appCopy.map((app) => [app.id, app]));
 
+// What each platform built by Campesino Solutions implements, taken from its code (December
+// 2026). Only what is wired goes here; work in progress says so.
 export interface ImpactProject {
   id: string;
   name: string;
   tagline: string;
   text: string;
-  points: string[];
+  implements: { title: string; text: string }[];
+  stack: string[];
+  devops: string;
   url: string | null;
   icon: string | null;
   color: string;
@@ -321,30 +325,57 @@ export const impactProjects: ImpactProject[] = [
     id: 'legado',
     name: 'Legado',
     tagline: 'La obra de un artista, cuidada para siempre.',
-    text: 'El sitio de la fundación: catálogo de obras, coleccionistas y adquisiciones, con certificados de autenticidad digitales y obras tokenizadas.',
-    points: ['Catálogo de obras', 'Certificados de autenticidad', 'Obras tokenizadas (NFT)', 'Coleccionistas y adquisiciones', 'App de administración propia'],
+    text: 'La plataforma de una fundación de arte: catálogo de obras, adquisiciones para coleccionistas, certificados de autenticidad verificables y obras tokenizadas como NFT.',
+    implements: [
+      { title: 'Obras tokenizadas (NFT)', text: 'Colección NFT de las obras, mostrada en el sitio a través de la API de OpenSea, y seguimiento de la emisión y entrega del NFT a cada coleccionista.' },
+      { title: 'Certificados de autenticidad verificables', text: 'Cada certificado lleva una huella SHA-256. Cualquiera puede verificarlo con su código en una página pública, sin cuenta.' },
+      { title: 'Historial de propiedad inalterable', text: 'Registro de transferencias encadenado por hash: cada traspaso queda escrito y no se puede modificar ni borrar.' },
+      { title: 'Adquisición paso a paso', text: 'Solicitud, aprobación, contrato firmado en la plataforma, pago por transferencia o USDT, envío y certificación.' },
+      { title: 'Sitio en 10 idiomas', text: 'Español, inglés, francés, italiano, alemán, ruso, chino, japonés, coreano y árabe, con diseño de derecha a izquierda.' },
+      { title: 'App Android de administración', text: 'Obras y su ubicación, propuestas, proveedores, adquisiciones y emisión de certificados, con registro de auditoría.' },
+    ],
+    stack: ['Angular', 'Firebase Auth', 'Firestore', 'Cloud Storage', 'Cloud Functions', 'OpenSea API', 'Web Crypto (SHA-256)', 'Kotlin', 'Jetpack Compose', 'Hilt'],
+    devops: 'GitHub Actions compila, prueba y despliega el sitio en Firebase Hosting; la app de administración se compila y firma sola. Desarrollo local con emuladores de Firebase y Docker.',
     url: 'https://artist-brand-bf5f1.web.app',
     icon: 'legado',
     color: '#85B7EB',
   },
   {
-    id: 'donaciones',
-    name: 'Donaciones',
-    tagline: 'Conecta a quien quiere ayudar con quien lo necesita.',
-    text: 'Una plataforma que une donantes, beneficiarios y administradores, con la misión, la comunidad y la transparencia a la vista.',
-    points: ['Donantes y beneficiarios', 'Transparencia de cada aporte', 'Comunidad'],
-    url: 'https://donaciones-5476d.web.app',
-    icon: null,
-    color: '#F2B880',
-  },
-  {
     id: 'firme',
     name: 'Firme',
     tagline: 'Tu próximo techo, sin intermediarios de más.',
-    text: 'Un marketplace inmobiliario que conecta agencias con personas que buscan casa, con avisos al instante cuando aparece lo que buscás.',
-    points: ['Propiedades de agencias', 'Contacto directo', 'Avisos de nuevas propiedades'],
+    text: 'Un marketplace inmobiliario para particulares y agencias: búsqueda con filtros detallados, mapas, alertas de nuevas propiedades y gestión de interesados.',
+    implements: [
+      { title: 'Mapas interactivos', text: 'Mapbox GL en cada aviso y al publicar: el dueño ubica la propiedad arrastrando un pin. Control de cuota de mapas en el servidor.' },
+      { title: 'Búsqueda avanzada', text: '13 tipos de propiedad, precio, superficie, ambientes, estado, certificado energético y 17 comodidades, con enlaces compartibles.' },
+      { title: 'Alertas de nuevas propiedades', text: 'Búsquedas guardadas que avisan en la plataforma cuando aparece un aviso que coincide.' },
+      { title: 'Gestión de interesados', text: 'Cada consulta entra a una bandeja con estados: nuevo, contactado, visita agendada, cerrado.' },
+      { title: 'Agencias con equipos', text: 'Cinco roles y separación de datos por agencia: cada inmobiliaria ve solo lo suyo.' },
+      { title: 'Carga masiva y verificación', text: 'Importación de avisos desde Excel, autocompletado pegando un aviso existente y verificación contra el Catastro.' },
+    ],
+    stack: ['Angular', 'Mapbox GL', 'Firebase Auth', 'Firestore', 'Cloud Storage', 'Cloud Functions', 'API del Catastro'],
+    devops: 'GitHub Actions compila y corre las pruebas en cada cambio, con despliegue a staging y producción. Desarrollo local con emuladores de Firebase y Docker.',
     url: null,
     icon: null,
     color: '#9FD6B0',
+  },
+  {
+    id: 'donaciones',
+    name: 'Donaciones',
+    tagline: 'Conecta a quien quiere ayudar con quien lo necesita.',
+    text: 'Una plataforma que une donantes, beneficiarios y administradores, con campañas aprobadas por la comunidad y los costos a la vista.',
+    implements: [
+      { title: 'Campañas aprobadas por la comunidad', text: 'Los beneficiarios proponen campañas, la comunidad vota y se aprueban solas al llegar al umbral.' },
+      { title: 'Campañas con varios beneficiarios', text: 'Una misma campaña reparte lo donado entre varios beneficiarios según reglas de distribución.' },
+      { title: 'Transparencia', text: 'Página pública con los costos de la plataforma, seguimiento del estado de cada donación y registro de auditoría.' },
+      { title: 'Pagos según el país', text: 'Elige el medio de pago según el país del donante y la campaña. Integración con Stripe y Mercado Pago en desarrollo.' },
+      { title: 'Privacidad (RGPD)', text: 'Exportación de datos y eliminación de cuenta a pedido, con las donaciones anonimizadas.' },
+      { title: 'Control de costos en la nube', text: 'Alerta de presupuesto que corta la facturación si se supera el límite.' },
+    ],
+    stack: ['Angular', 'Firebase Auth', 'Firestore', 'Cloud Functions', 'Pub/Sub', 'Cloud Billing API', 'Stripe', 'Mercado Pago'],
+    devops: 'GitHub Actions compila, prueba y despliega en Firebase en cada cambio. Desarrollo local con emuladores de Firebase, Docker y Makefile.',
+    url: 'https://donaciones-5476d.web.app',
+    icon: null,
+    color: '#F2B880',
   },
 ];

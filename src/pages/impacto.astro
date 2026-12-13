@@ -13,7 +13,7 @@ import { url } from '../lib/url';
       <span class="eyebrow">Campesino Solutions · Proyectos</span>
       <h1>Plataformas con marca propia.</h1>
       <p class="lead">
-        Legado, Donaciones y Firme no son productos Campesino: cada una tiene su propia marca. Las diseñamos y construimos desde Campesino Solutions, con la misma tecnología que ofrecemos a cualquier organización.
+        Legado, Firme y Donaciones no son productos Campesino: cada una tiene su propia marca. Las diseñamos y construimos desde Campesino Solutions, de punta a punta: producto, código, nube y despliegue automático. Esto es lo que implementa cada una.
       </p>
     </div>
   </section>
@@ -36,13 +36,26 @@ import { url } from '../lib/url';
               <span class="chip">Lanzamiento próximo</span>
             )}
           </div>
-          <div class="card points reveal">
-            {project.icon && <img src={url(`/icons/${project.icon}.svg`)} alt="" width="72" height="72" loading="lazy" />}
-            <ul>
-              {project.points.map((point) => (
-                <li>{point}</li>
-              ))}
-            </ul>
+          <div class="side reveal">
+            <div class="card points">
+              {project.icon && <img src={url(`/icons/${project.icon}.svg`)} alt="" width="56" height="56" loading="lazy" />}
+              <h3>Qué implementamos</h3>
+              <dl>
+                {project.implements.map((item) => (
+                  <div>
+                    <dt>{item.title}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div class="card tech">
+              <h3>Stack</h3>
+              <ul class="stack">
+                {project.stack.map((tech) => <li>{tech}</li>)}
+              </ul>
+              <p class="devops"><strong>DevOps:</strong> {project.devops}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -62,6 +75,76 @@ import { url } from '../lib/url';
 </Base>
 
 <style>
+  .side {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .points h3,
+  .tech h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .points dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .points dt {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .points dt::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+  }
+
+  .points dd {
+    margin: 0.2rem 0 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .tech {
+    padding: 1.6rem;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .stack li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .devops {
+    margin: 1rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .devops strong {
+    color: var(--text);
+  }
+
   .more-solutions {
     display: flex;
     flex-wrap: wrap;
@@ -104,7 +187,12 @@ import { url } from '../lib/url';
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 4rem;
-    align-items: center;
+    align-items: start;
+  }
+
+  .project-grid > :first-child {
+    position: sticky;
+    top: 110px;
   }
 
   .tagline {
@@ -156,6 +244,10 @@ import { url } from '../lib/url';
     .project-grid {
       grid-template-columns: 1fr;
       gap: 2rem;
+    }
+
+    .project-grid > :first-child {
+      position: static;
     }
   }
 </style>
