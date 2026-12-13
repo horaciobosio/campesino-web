@@ -15,7 +15,7 @@ const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1
   <text x="80" y="250" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f6efe2">Herramientas que</text>
   <text x="80" y="355" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f6efe2">trabajan <tspan fill="#e9b949" font-style="italic">como vos.</tspan></text>
   <text x="80" y="440" font-family="Arial, sans-serif" font-size="34" fill="#bcae95">Apps y soluciones · tokenización, web, Azure y Cloudflare</text>
-  <text x="80" y="140" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#e9b949">Campesino</text>
+  <text x="80" y="140" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#e9b949">Campesino Labs</text>
 </svg>`);
 
 const composites = [];

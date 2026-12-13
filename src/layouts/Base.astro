@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { title, description, image = '/og/home.png', jsonLd = [], noindex = false } = Astro.props;
-const fullTitle = title.includes('Campesino') ? title : `${title} · Campesino`;
+const fullTitle = title.includes('Campesino') ? title : `${title} · Campesino Labs`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = absoluteUrl(image, Astro.site);
 const path = Astro.url.pathname;
@@ -32,7 +32,7 @@ const nav = [
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Campesino',
+  name: 'Campesino Labs',
   url: absoluteUrl('/', Astro.site),
   logo: absoluteUrl('/favicon.svg', Astro.site),
   slogan: 'Herramientas que trabajan como vos.',
@@ -77,7 +77,7 @@ import { contact } from '../data/site';
       <div class="container header-inner">
         <a class="brand" href={url('/')} aria-label="Campesino, inicio">
           <Logo size={34} />
-          <span>Campesino</span>
+          <span>Campesino <em class="labs">Labs</em></span>
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Principal">
           <ul>
@@ -109,7 +109,7 @@ import { contact } from '../data/site';
         <div class="footer-brand">
           <a class="brand" href={url('/')}>
             <Logo size={30} />
-            <span>Campesino</span>
+            <span>Campesino <em class="labs">Labs</em></span>
           </a>
           <p class="muted">Herramientas que trabajan como vos. Apps simples para el día a día y soluciones tecnológicas para organizaciones.</p>
           <a class="chip" href={FEED_URL}>
@@ -129,7 +129,7 @@ import { contact } from '../data/site';
           </ul>
         </div>
         <div>
-          <h2 class="footer-title">Campesino</h2>
+          <h2 class="footer-title">Campesino Labs</h2>
           <ul>
             <li><a href={url('/soluciones/')}>Soluciones</a></li>
             <li><a href={url('/manifiesto/')}>Manifiesto</a></li>
@@ -149,7 +149,7 @@ import { contact } from '../data/site';
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© {new Date().getFullYear()} Campesino.</span>
+        <span>© {new Date().getFullYear()} Campesino Labs.</span>
         <span>Hecho a la vista: cada versión se publica con sus notas.</span>
       </div>
     </footer>
@@ -222,12 +222,21 @@ import { contact } from '../data/site';
     font-weight: 600;
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .labs {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--straw);
   }
 
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.4rem;
+    white-space: nowrap;
   }
 
   .site-nav ul {
@@ -307,7 +316,7 @@ import { contact } from '../data/site';
     transform: translateY(-6px) rotate(-45deg);
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1100px) {
     .menu-toggle {
       display: block;
     }
