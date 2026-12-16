@@ -301,6 +301,33 @@ export const appCopy: AppCopy[] = [
     seoDescription: 'Gestor de contraseñas para Android compatible con KeePass: cifrado Argon2id y ChaCha20, huella digital y sincronización opcional con OneDrive.',
     keywords: ['gestor de contraseñas android', 'keepass android', 'guardar contraseñas seguro', 'administrador de contraseñas onedrive'],
   },
+  {
+    id: 'control',
+    category: 'utilidades',
+    headline: 'El control de la TV se perdió otra vez. Hacelo sonar.',
+    lead: 'Un toque desde el teléfono, el widget o los ajustes rápidos y llegás a la opción que hace sonar el control de tu Google TV Streamer.',
+    problem: 'El control del Google TV Streamer puede sonar, pero la opción está escondida varios menús adentro de Google Home.',
+    solution: 'Campesino Control te deja a un toque de esa opción y te recuerda los pasos, así el control suena mientras todavía lo buscás.',
+    benefits: [
+      { title: 'A un toque', text: 'Un widget en la pantalla de inicio y un botón en los ajustes rápidos, siempre a mano.' },
+      { title: 'Sin vueltas', text: 'Abre Google Home y te muestra los tres pasos para que el control suene 30 segundos.' },
+      { title: 'Liviana', text: 'Pesa menos de 100 KB, no pide permisos y no junta datos.' },
+    ],
+    features: [
+      'Widget para la pantalla de inicio',
+      'Botón en los ajustes rápidos',
+      'Acceso directo desde el ícono',
+      'Sin permisos',
+    ],
+    audience: ['Quien tiene un Google TV Streamer', 'Familias que pierden el control entre los almohadones'],
+    faq: [
+      { q: '¿Con qué control funciona?', a: 'Con el control por voz del Google TV Streamer, que trae un parlante para sonar.' },
+      { q: '¿Necesito Google Home?', a: 'Sí. El control está vinculado al Streamer, y Google solo deja hacerlo sonar desde Google Home, el botón de atrás del Streamer o el Asistente.' },
+      { q: '¿Funciona fuera de casa?', a: 'No. El Streamer tiene que estar prendido y el control cerca de él.' },
+    ],
+    seoDescription: 'Encontrá el control perdido de tu Google TV Streamer: un widget y un botón de ajustes rápidos que te llevan a hacerlo sonar desde Google Home.',
+    keywords: ['encontrar control google tv', 'control perdido google tv streamer', 'hacer sonar control remoto', 'buscar mi control'],
+  },
 ];
 
 export const copyById = new Map(appCopy.map((app) => [app.id, app]));

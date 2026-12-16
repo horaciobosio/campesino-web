@@ -12,4 +12,5 @@ export const brand: Record<string, { accent: string; deep: string; mid: string }
   torrent: { accent: '#6FD3E8', deep: '#031317', mid: '#0F4A5C' },
   legado: { accent: '#85B7EB', deep: '#060B1A', mid: '#1E3566' },
   pass: { accent: '#B8C4D6', deep: '#0B0D12', mid: '#3B4252' },
+  control: { accent: '#9AA5FF', deep: '#080B1F', mid: '#2B3A8C' },
 };
