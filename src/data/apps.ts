@@ -328,6 +328,33 @@ export const appCopy: AppCopy[] = [
     seoDescription: 'Encontrá el control perdido de tu Google TV Streamer: un widget y un botón de ajustes rápidos que te llevan a hacerlo sonar desde Google Home.',
     keywords: ['encontrar control google tv', 'control perdido google tv streamer', 'hacer sonar control remoto', 'buscar mi control'],
   },
+  {
+    id: 'noticias',
+    category: 'vida-diaria',
+    headline: 'Tus diarios en un solo lugar, sin publicidad en el medio.',
+    lead: 'Los titulares de Clarín, Infobae y The Wall Street Journal juntos, con fotos, y cada nota abierta con tu propia suscripción.',
+    problem: 'Leer varios diarios es saltar entre apps, cerrar ventanas emergentes y esquivar anuncios que tapan la nota, aun pagando la suscripción.',
+    solution: 'Campesino Noticias junta los titulares en una sola lista y abre cada nota con tu sesión de siempre, bloqueando los anuncios y las ventanas que interrumpen.',
+    benefits: [
+      { title: 'Todo junto', text: 'Clarín, Infobae y WSJ en una sola lista, de la más nueva a la más vieja, con foto y resumen.' },
+      { title: 'Tu suscripción', text: 'Entrás en la página oficial de cada diario y la app recuerda tu sesión para abrir las notas completas.' },
+      { title: 'Sin anuncios', text: 'Bloquea las redes de publicidad, los videos que se deslizan y las recomendaciones que tapan la nota.' },
+    ],
+    features: [
+      'Clarín, Infobae y The Wall Street Journal por sección',
+      'Agregá cualquier otro feed RSS o Atom',
+      'Estado de sesión de cada suscripción',
+      'Una semana de noticias guardadas en el teléfono',
+    ],
+    audience: ['Quien paga una o más suscripciones a diarios', 'Quien lee varios medios todos los días'],
+    faq: [
+      { q: '¿Necesito una suscripción?', a: 'Los titulares se ven sin cuenta. Para leer las notas completas que cada diario reserva a suscriptores, entrás con tu propia suscripción.' },
+      { q: '¿La app ve mi contraseña?', a: 'No. El ingreso se hace en la página oficial de cada diario; la app solo guarda la sesión que el diario deja en el teléfono.' },
+      { q: '¿Puedo entrar con Google?', a: 'Google no permite ingresar desde apps como esta. Usá email y contraseña, Apple o Meta.' },
+    ],
+    seoDescription: 'Lector de noticias para Android: Clarín, Infobae y The Wall Street Journal en una sola lista, con tu suscripción y sin publicidad.',
+    keywords: ['lector de noticias android', 'clarin sin publicidad', 'infobae app sin anuncios', 'leer wsj con suscripcion'],
+  },
 ];
 
 export const copyById = new Map(appCopy.map((app) => [app.id, app]));
